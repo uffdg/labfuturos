@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aprendizaje Sistémico LAB · Proyectos de aprendizaje organizacional en su empresa</title>
+<meta name="description" content="Proyectos dentro de su empresa: diagnóstico de cómo aprende la organización, diseño del modelo y del rol ejecutivo que lo conduce, y piloto sobre un desafío real del negocio.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A3BF0'/%3E%3Cpath d='M17 17 L41 41 M47 21 V47 H21' fill='none' stroke='%23fff' stroke-width='9'/%3E%3C/svg%3E">
+<!-- Tipografías web (licencia SIL OFL). Sin conexión se usa la pila de respaldo. En el sitio final se alojan en el propio dominio. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ 1. Variables del sistema ============ */
+:root {
+  /* Color */
+  --papel: #F4F3EF;
+  --blanco: #FFFFFF;
+  --tinta: #111114;
+  --tinta-suave: #4B4C56;
+  --azul: #1A3BF0;
+  --azul-oscuro: #1029B8;
+  --azul-tenue: #E4E8FF;
+  --sobre-azul: #DCE1FF;
+  --sobre-tinta: #B9BAC4;
+  --linea: #111114;
+  --linea-suave: #CFCDC6;
+  --inactivo: #6A6B74;
+  --foco: var(--azul);
+
+  /* Tipografía */
+  --fuente-titulos: "Outfit", "Avenir Next", "Century Gothic", "Segoe UI", system-ui, sans-serif;
+  --fuente-texto: "Figtree", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --t-h1: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
+  --t-h2: clamp(1.75rem, 1.35rem + 1.8vw, 2.75rem);
+  --t-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --t-destacado: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
+  --t-bajada: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
+  --t-texto: 1.0625rem;
+  --t-chico: 0.9375rem;
+  --t-etiqueta: 0.875rem;
+
+  /* Espaciado (base 4 px) */
+  --e-1: 0.25rem; --e-2: 0.5rem; --e-3: 0.75rem; --e-4: 1rem; --e-5: 1.5rem;
+  --e-6: 2rem; --e-7: 3rem; --e-8: 4rem; --e-9: 6rem; --e-10: 8rem;
+  --seccion: clamp(4rem, 2.5rem + 7vw, 8rem);
+
+  /* Grilla */
+  --ancho-max: 75rem;
+  --margen: 1.25rem;
+  --canal: 1.5rem;
+
+  /* Bordes */
+  --radio-control: 0.75rem;
+  --radio-tarjeta: 1.25rem;
+  --radio-bloque: 1.75rem;
+  --radio-pildora: 999px;
+  --trazo: 1px;
+  --trazo-control: 1.5px;
+
+  /* Movimiento */
+  --rapido: 150ms;
+  --medio: 300ms;
+  --curva: cubic-bezier(0.2, 0, 0, 1);
+}
+@media (min-width: 60em) {
+  :root { --t-texto: 1.125rem; --margen: 2.5rem; --radio-bloque: 2rem; }
+}
+
+/* ============ 2. Base ============ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0; background: var(--papel); color: var(--tinta);
+  font-family: var(--fuente-texto); font-size: var(--t-texto); line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--fuente-titulos); font-weight: 600; margin: 0; text-wrap: balance; }
+h1 { font-size: var(--t-h1); line-height: 1.05; letter-spacing: -0.02em; }
+h2 { font-size: var(--t-h2); line-height: 1.1; letter-spacing: -0.015em; }
+h3 { font-size: var(--t-h3); line-height: 1.2; letter-spacing: -0.005em; }
+p { margin: 0; max-width: 62ch; text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; }
+svg { display: block; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; border-radius: 4px; }
+.sobre-azul, .sobre-tinta { --foco: var(--blanco); }
+.oculto-visual {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.contenedor { max-width: var(--ancho-max); margin-inline: auto; padding-inline: var(--margen); }
+.salto {
+  position: absolute; left: var(--margen); top: -5rem; z-index: 20;
+  background: var(--tinta); color: var(--papel); padding: var(--e-3) var(--e-4); border-radius: var(--radio-control);
+}
+.salto:focus { top: var(--e-2); }
+.bajada { font-size: var(--t-bajada); line-height: 1.5; color: var(--tinta-suave); }
+.aviso-prototipo {
+  background: var(--tinta); color: var(--sobre-tinta); font-size: var(--t-etiqueta);
+  padding: var(--e-2) var(--margen); text-align: center;
+}
+.aviso-prototipo strong { color: var(--papel); font-weight: 600; }
+
+/* ============ 3. Componentes chicos ============ */
+/* Píldora */
+.pildora {
+  display: inline-flex; align-items: center; gap: var(--e-2);
+  min-height: 1.875rem; padding: 0.125rem 0.875rem;
+  border: var(--trazo) solid var(--linea); border-radius: var(--radio-pildora);
+  font-size: var(--t-etiqueta); font-weight: 500; line-height: 1.3; white-space: nowrap;
+}
+.pildora--azul { background: var(--azul); border-color: var(--azul); color: var(--blanco); }
+.pildora--tenue { background: var(--azul-tenue); border-color: var(--azul-tenue); color: var(--azul-oscuro); }
+.pildora--marino { border-color: var(--azul-oscuro); color: var(--azul-oscuro); }
+.pildora--clara { border-color: var(--blanco); color: var(--blanco); }
+.pildoras { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+
+/* Botón */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e-3);
+  min-height: 3.25rem; padding: 0.75rem 1.5rem;
+  border: var(--trazo-control) solid var(--azul); border-radius: var(--radio-pildora);
+  background: var(--azul); color: var(--blanco);
+  font: 600 1.0625rem/1.2 var(--fuente-texto); text-decoration: none; cursor: pointer;
+  transition: background-color var(--rapido) var(--curva), border-color var(--rapido) var(--curva), color var(--rapido) var(--curva);
+}
+.boton:hover { background: var(--azul-oscuro); border-color: var(--azul-oscuro); }
+.boton:active { background: var(--tinta); border-color: var(--tinta); }
+.boton .icono { width: 1rem; height: 1rem; transition: transform var(--rapido) var(--curva); }
+.boton:hover .icono { transform: translate(2px, 2px); }
+.boton--claro { background: var(--papel); border-color: var(--papel); color: var(--tinta); }
+.boton--claro:hover { background: var(--blanco); border-color: var(--blanco); }
+.boton--claro:active { background: var(--azul-tenue); border-color: var(--azul-tenue); }
+.boton--contorno { background: transparent; border-color: var(--tinta); color: var(--tinta); }
+.boton--contorno:hover { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+.boton--chico { min-height: 2.75rem; padding: 0.5rem 1.125rem; font-size: var(--t-chico); }
+.boton[disabled], .boton[aria-disabled="true"] {
+  background: var(--linea-suave); border-color: var(--linea-suave); color: var(--tinta-suave); cursor: not-allowed;
+}
+.boton--ancho { width: 100%; }
+.enlace {
+  display: inline-flex; align-items: center; gap: var(--e-2); min-height: 3rem;
+  font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.25em;
+}
+.enlace:hover { color: var(--azul); }
+.enlace .icono { width: 0.875rem; height: 0.875rem; }
+
+/* Ícono circular */
+.circulo {
+  display: inline-grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem;
+  border: var(--trazo) solid var(--linea); border-radius: 50%;
+}
+.circulo svg { width: 0.875rem; height: 0.875rem; }
+
+/* Tarjeta */
+.tarjeta {
+  border: var(--trazo) solid var(--linea); border-radius: var(--radio-tarjeta);
+  padding: var(--e-5); background: var(--papel);
+}
+@media (min-width: 60em) { .tarjeta { padding: var(--e-6); } }
+.tarjeta > * + * { margin-top: var(--e-3); }
+.tarjeta p { color: var(--tinta-suave); }
+.tarjeta--azul { background: var(--azul); border-color: var(--azul); color: var(--blanco); }
+.tarjeta--azul p { color: var(--blanco); }
+.tarjeta--tinta { background: var(--tinta); color: var(--papel); }
+.tarjeta--tinta p { color: var(--sobre-tinta); }
+
+/* ============ 4. Encabezado ============ */
+.encabezado {
+  position: sticky; top: 0; z-index: 10; background: var(--papel);
+  border-bottom: var(--trazo) solid var(--linea);
+}
+.encabezado__fila { display: flex; align-items: center; gap: var(--e-4); min-height: 4rem; }
+.marca { display: inline-flex; align-items: center; gap: var(--e-3); text-decoration: none; min-height: 3rem; margin-right: auto; }
+.marca__signo { width: 2.25rem; height: 2.25rem; flex: none; }
+.marca__nombre { font: 600 1rem/1.1 var(--fuente-titulos); letter-spacing: -0.005em; }
+.pestanas { display: none; }
+.pestanas a {
+  display: inline-flex; align-items: center; min-height: 4rem; padding-inline: var(--e-3);
+  font-size: var(--t-chico); font-weight: 500; text-decoration: none; color: var(--tinta-suave);
+  border-bottom: 3px solid transparent; margin-bottom: -1px;
+  transition: color var(--rapido) var(--curva), border-color var(--rapido) var(--curva);
+}
+.pestanas a:hover { color: var(--tinta); border-bottom-color: var(--linea-suave); }
+.pestanas a[aria-current="true"] { color: var(--tinta); border-bottom-color: var(--tinta); }
+.solo-escritorio { display: none; }
+@media (min-width: 60em) {
+  .encabezado__fila { min-height: 4.5rem; }
+  .pestanas { display: flex; gap: var(--e-1); margin-right: var(--e-4); }
+  .pestanas a { min-height: 4.5rem; }
+  .solo-escritorio { display: inline; }
+  .solo-movil { display: none; }
+}
+
+/* ============ 5. Bloque principal ============ */
+.principal { padding-block: var(--e-6) var(--seccion); }
+.principal__grilla { display: grid; gap: var(--e-6); }
+.principal__texto > * + * { margin-top: var(--e-5); }
+.principal__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3) var(--e-5); }
+.principal__acciones .boton { flex: 1 1 100%; }
+.flecha { width: 3.5rem; height: 3.5rem; margin-left: auto; color: var(--tinta); flex: none; }
+.bloque {
+  position: relative; overflow: hidden; container-type: size;
+  background: var(--azul); color: var(--blanco); border-radius: var(--radio-bloque);
+  height: 21rem; padding: var(--e-5);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.bloque__gigante {
+  position: absolute; right: -0.02em; bottom: 0; top: 0;
+  display: flex; align-items: center; justify-content: center;
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font: 800 11rem/0.74 var(--fuente-titulos); font-size: min(54cqh, 68cqw); letter-spacing: -0.03em;
+  color: var(--papel); user-select: none; white-space: nowrap;
+}
+.bloque__etapas { width: min(52%, 17rem); position: relative; }
+.bloque__etapas li {
+  display: flex; gap: var(--e-3); align-items: baseline;
+  padding-block: var(--e-2); border-bottom: var(--trazo) solid rgb(255 255 255 / 0.55);
+  font: 500 1rem/1.3 var(--fuente-titulos);
+}
+.bloque__etapas li span { font-size: var(--t-etiqueta); color: var(--sobre-azul); font-variant-numeric: tabular-nums; }
+@media (min-width: 40em) {
+  .principal__acciones .boton { flex: 0 0 auto; }
+  .bloque { height: 26rem; padding: var(--e-6); }
+  .bloque__etapas li { font-size: 1.125rem; }
+}
+@media (min-width: 60em) {
+  .principal { padding-top: var(--e-6); }
+  .principal__grilla { grid-template-columns: repeat(12, 1fr); gap: var(--canal); align-items: stretch; }
+  .principal__texto { grid-column: 1 / span 7; display: flex; flex-direction: column; justify-content: center; padding-right: var(--e-5); padding-block: var(--e-5); }
+  .principal__bloque { grid-column: 8 / span 5; }
+  .bloque { height: 100%; min-height: 33rem; padding: var(--e-6); }
+  .flecha { width: 6.5rem; height: 6.5rem; }
+  .principal__acciones { margin-top: var(--e-6) !important; }
+  .bloque__etapas li { font-size: 1.25rem; padding-block: var(--e-3); }
+}
+
+/* ============ 6. Bloque de sección ============ */
+.seccion { padding-bottom: var(--seccion); }
+.seccion__barra {
+  display: flex; align-items: center; gap: var(--e-3);
+  border-top: var(--trazo) solid var(--linea); padding-block: var(--e-4);
+  font-size: var(--t-chico); font-weight: 500;
+}
+.seccion__barra .circulo { margin-left: auto; }
+.seccion__cabecera { padding-block: var(--e-5) var(--e-6); }
+.seccion__cabecera > * + * { margin-top: var(--e-4); }
+@media (min-width: 60em) {
+  .seccion__cabecera { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--canal); padding-block: var(--e-7) var(--e-8); }
+  .seccion__cabecera h2 { grid-column: 1 / span 6; }
+  .seccion__cabecera .bajada { grid-column: 7 / span 6; margin-top: 0.4em; }
+  .seccion__cabecera--sola h2 { grid-column: 1 / span 9; }
+}
+.grilla-2, .grilla-3 { display: grid; gap: var(--e-4); }
+@media (min-width: 40em) { .grilla-2 { grid-template-columns: 1fr 1fr; gap: var(--canal); } }
+@media (min-width: 60em) { .grilla-3 { grid-template-columns: repeat(3, 1fr); gap: var(--canal); } }
+
+/* Destacado */
+.destacado {
+  font: 500 var(--t-destacado)/1.25 var(--fuente-titulos); letter-spacing: -0.01em;
+  max-width: 28ch; text-wrap: balance;
+}
+.destacado em { font-style: normal; color: var(--azul); }
+
+/* ============ 7. Diagramas ============ */
+.figura { margin: 0; }
+.figura--marco { border: var(--trazo) solid var(--linea); border-radius: var(--radio-tarjeta); padding: var(--e-5); }
+.cambio { display: grid; gap: var(--e-4); justify-items: center; text-align: center; }
+.cambio__lado { display: grid; gap: var(--e-3); justify-items: center; }
+.cambio__lado svg { width: min(100%, 13.75rem); height: auto; }
+.cambio__rotulo { font: 500 1.0625rem/1.3 var(--fuente-titulos); max-width: 16rem; }
+.cambio__lado--antes .cambio__rotulo { color: var(--tinta-suave); }
+.cambio__flecha { width: 2.75rem; height: 2.75rem; color: var(--azul); transform: rotate(45deg); }
+@media (min-width: 40em) {
+  .cambio { grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .cambio__flecha { transform: rotate(-45deg); width: 3.5rem; height: 3.5rem; }
+  .figura--marco { padding: var(--e-7) var(--e-6); }
+}
+.red__lineas { stroke-dasharray: 1; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .anima .red__lineas { stroke-dashoffset: 1; transition: stroke-dashoffset 1200ms var(--curva); }
+  .js .anima.visible .red__lineas { stroke-dashoffset: 0; }
+}
+.problema__cuerpo { display: grid; gap: var(--e-6); }
+@media (min-width: 60em) {
+  .problema__cuerpo { grid-template-columns: repeat(12, 1fr); gap: var(--canal); align-items: center; }
+  .problema__cuerpo .destacado { grid-column: 1 / span 5; }
+  .problema__cuerpo .figura { grid-column: 6 / span 7; }
+}
+.problema__faltas { margin-top: var(--e-6); }
+@media (min-width: 60em) { .problema__faltas { margin-top: var(--e-7); } }
+
+.capas { display: grid; gap: var(--e-6); align-items: center; }
+.capas > svg { width: 100%; max-width: 22.5rem; height: auto; margin-inline: auto; }
+.capas__lista li {
+  display: grid; grid-template-columns: 2.25rem 1fr; gap: var(--e-4); align-items: start;
+  padding-block: var(--e-4); border-top: var(--trazo) solid var(--linea-suave);
+}
+.capas__lista li:last-child { border-bottom: var(--trazo) solid var(--linea-suave); }
+.capas__lista strong { display: block; font: 600 1.0625rem/1.3 var(--fuente-titulos); }
+.capas__lista span { color: var(--tinta-suave); font-size: var(--t-chico); line-height: 1.5; display: block; margin-top: var(--e-1); }
+.capas__num {
+  display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%;
+  border: var(--trazo) solid var(--linea); font: 600 0.9375rem/1 var(--fuente-titulos); color: var(--tinta); margin: 0;
+}
+.capas__lista li:last-child .capas__num { background: var(--azul); border-color: var(--azul); color: var(--blanco); }
+@media (min-width: 60em) {
+  .capas { grid-template-columns: repeat(12, 1fr); gap: var(--canal); }
+  .capas > svg { grid-column: 1 / span 5; width: 100%; max-width: 26rem; }
+  .capas > figcaption { grid-column: 7 / span 6; }
+}
+.enfoque__puntos { margin-bottom: var(--e-7); }
+.enfoque__puntos h3 { font-size: 1.1875rem; }
+
+/* ============ 8. Recorrido ============ */
+.recorrido { display: grid; gap: var(--e-6); counter-reset: etapa; }
+.etapa { position: relative; display: flex; flex-direction: column; }
+.etapa > * + * { margin-top: var(--e-3); }
+.etapa__cabeza { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); flex-wrap: wrap; }
+.etapa h3 { font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem); margin-top: var(--e-5); }
+.etapa__entrega { margin-top: auto !important; padding-top: var(--e-5); }
+.etapa__entrega dt {
+  border-top: var(--trazo) solid var(--linea); padding-top: var(--e-4);
+  font-size: var(--t-etiqueta); font-weight: 600; color: var(--tinta);
+}
+.etapa__entrega dd { margin: var(--e-1) 0 0; color: var(--tinta); font-weight: 500; line-height: 1.45; }
+.etapa:not(:last-child)::after {
+  content: ""; position: absolute; left: 50%; bottom: calc(var(--e-6) * -1); height: var(--e-6);
+  border-left: var(--trazo-control) solid var(--tinta);
+}
+@media (min-width: 60em) {
+  .recorrido { grid-template-columns: repeat(3, 1fr); gap: var(--e-7); }
+  .etapa:not(:last-child)::after {
+    left: auto; right: calc(var(--e-7) * -1); bottom: auto; top: 3.1rem; height: 0; width: var(--e-7);
+    border-left: 0; border-top: var(--trazo-control) solid var(--tinta);
+  }
+}
+.nota { margin-top: var(--e-6); font-size: var(--t-chico); color: var(--tinta-suave); }
+
+/* ============ 9. Entregables ============ */
+.entregables { border-top: var(--trazo) solid var(--linea); }
+.entregable {
+  display: grid; grid-template-columns: 2.75rem 1fr; gap: var(--e-2) var(--e-4);
+  padding-block: var(--e-5); border-bottom: var(--trazo) solid var(--linea);
+}
+.entregable__num { font: 600 1.5rem/1.2 var(--fuente-titulos); color: var(--azul); font-variant-numeric: tabular-nums; }
+.entregable p { color: var(--tinta-suave); grid-column: 2; }
+.entregable .pildora { grid-column: 2; justify-self: start; margin-top: var(--e-2); }
+@media (min-width: 60em) {
+  .entregable { grid-template-columns: 4.5rem 5fr 6fr auto; align-items: baseline; gap: var(--canal); padding-block: var(--e-6); }
+  .entregable__num { font-size: 2rem; }
+  .entregable p, .entregable .pildora { grid-column: auto; margin-top: 0; }
+}
+.criterios { margin-top: var(--e-7); display: grid; gap: var(--e-4); }
+@media (min-width: 60em) {
+  .criterios { grid-template-columns: repeat(12, 1fr); gap: var(--canal); align-items: start; }
+  .criterios > div:first-child { grid-column: 1 / span 5; }
+  .criterios > div:last-child { grid-column: 7 / span 6; }
+}
+.criterios h3 + p { margin-top: var(--e-3); color: var(--tinta-suave); }
+.criterios .pildora { min-height: 2.25rem; font-size: var(--t-chico); white-space: normal; }
+
+/* Franja de acción */
+.franja {
+  background: var(--tinta); color: var(--papel); border-radius: var(--radio-bloque);
+  padding: var(--e-6) var(--e-5); display: grid; gap: var(--e-5);
+}
+.franja h2 { font-size: var(--t-destacado); max-width: 22ch; }
+.franja p { color: var(--sobre-tinta); margin-top: var(--e-3); }
+.franja .flecha { display: none; }
+@media (min-width: 60em) {
+  .franja { grid-template-columns: 1fr auto auto; align-items: center; padding: var(--e-8) var(--e-7); gap: var(--e-7); }
+  .franja .flecha { display: block; color: var(--papel); width: 4.5rem; height: 4.5rem; transform: rotate(-45deg); }
+}
+
+/* ============ 10. Compromiso e impulsor ============ */
+.compromiso h3 { font-size: 1.1875rem; }
+.compromiso .tarjeta { display: grid; grid-template-columns: auto 1fr; gap: var(--e-4); align-items: start; }
+.compromiso .tarjeta > * + * { margin-top: 0; }
+.compromiso .tarjeta p { margin-top: var(--e-2); }
+.compromiso .tarjeta.aparte { margin-top: var(--e-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-4); background: var(--azul-tenue); border-color: var(--azul-tenue); }
+@media (min-width: 60em) {
+  .compromiso .tarjeta.aparte { grid-template-columns: repeat(12, 1fr); gap: var(--canal); align-items: center; padding: var(--e-7); margin-top: var(--e-7); }
+  .aparte > div:first-child { grid-column: 1 / span 5; margin: 0; }
+  .aparte > p { grid-column: 7 / span 6; margin: 0; }
+}
+.aparte h3 { margin-top: var(--e-4); }
+.compromiso .tarjeta.aparte > p { color: var(--tinta); margin-top: 0; }
+
+/* ============ 11. Autoras ============ */
+.autora { display: grid; gap: var(--e-4); }
+.autora__retrato {
+  display: grid; place-items: center; width: 5rem; height: 5rem; border-radius: 50%;
+  background: var(--azul-tenue); color: var(--azul-oscuro); font: 600 1.5rem/1 var(--fuente-titulos);
+}
+.autora__rol { font-size: var(--t-chico); font-weight: 500; color: var(--tinta) !important; margin-top: var(--e-1) !important; }
+.pendiente { border: 1px dashed var(--inactivo); border-radius: var(--radio-control); padding: var(--e-3) var(--e-4); font-size: var(--t-chico); color: var(--tinta-suave); }
+.futuro { margin-top: var(--e-7); display: grid; gap: var(--e-4); }
+.futuro li { padding-block: var(--e-3); border-top: var(--trazo) solid var(--linea-suave); color: var(--tinta-suave); font-size: var(--t-chico); }
+@media (min-width: 60em) {
+  .futuro { grid-template-columns: repeat(12, 1fr); gap: var(--canal); }
+  .futuro > div { grid-column: 1 / span 4; }
+  .futuro > ul { grid-column: 7 / span 6; }
+}
+.futuro h3 { font-size: 1.1875rem; margin-top: var(--e-3); }
+
+/* ============ 12. Preguntas ============ */
+.preguntas { border-top: var(--trazo) solid var(--linea); }
+.pregunta { border-bottom: var(--trazo) solid var(--linea); }
+.pregunta summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--e-4);
+  min-height: 4rem; padding-block: var(--e-4); cursor: pointer; list-style: none;
+  font: 600 var(--t-h3)/1.25 var(--fuente-titulos);
+}
+.pregunta summary::-webkit-details-marker { display: none; }
+.pregunta summary:hover { color: var(--azul); }
+.pregunta summary .circulo { transition: transform var(--medio) var(--curva), background-color var(--rapido), color var(--rapido); }
+.pregunta[open] summary .circulo { transform: rotate(180deg); background: var(--tinta); color: var(--papel); }
+.pregunta__respuesta { padding-bottom: var(--e-5); color: var(--tinta-suave); }
+@media (min-width: 60em) {
+  .preguntas-grilla { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--canal); }
+  .preguntas { grid-column: 4 / span 9; }
+  .pregunta__respuesta { padding-right: var(--e-9); padding-bottom: var(--e-6); }
+}
+
+/* ============ 13. Cierre: bloque de contacto ============ */
+.cierre {
+  background: var(--azul); color: var(--blanco); border-radius: var(--radio-bloque);
+  padding: var(--e-6) var(--e-5); display: grid; gap: var(--e-6); margin-top: var(--e-4);
+}
+.cierre h2 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.08; max-width: 18ch; }
+.cierre .bajada { color: var(--blanco); margin-top: var(--e-4); max-width: 44ch; }
+.cierre__accion { display: flex; flex-direction: column; gap: var(--e-5); }
+.cierre .flecha { color: var(--papel); margin-left: 0; width: 4rem; height: 4rem; }
+.boton--grande { min-height: 3.75rem; padding-inline: 2rem; font-size: 1.125rem; }
+[hidden] { display: none !important; }
+@media (min-width: 60em) {
+  .cierre { grid-template-columns: repeat(12, 1fr); gap: var(--canal); padding: var(--e-8) var(--e-7); align-items: end; }
+  .cierre__texto { grid-column: 1 / span 7; }
+  .cierre__accion { grid-column: 9 / span 4; align-items: flex-end; gap: var(--e-7); }
+  .cierre .flecha { width: 7.5rem; height: 7.5rem; }
+}
+
+/* ============ 14. Pie ============ */
+.pie { background: var(--tinta); color: var(--papel); border-radius: var(--radio-bloque) var(--radio-bloque) 0 0; padding-block: var(--e-7) var(--e-6); }
+.pie__grilla { display: grid; gap: var(--e-6); }
+.pie .marca__nombre { font-size: 1.125rem; }
+.pie p { color: var(--sobre-tinta); font-size: var(--t-chico); }
+.pie__descriptor { margin-top: var(--e-3); max-width: 34ch; }
+.pie nav ul { display: grid; gap: 0; }
+.pie nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--t-chico); text-decoration: none; }
+.pie nav a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.pie__base { margin-top: var(--e-6); padding-top: var(--e-4); border-top: var(--trazo) solid rgb(255 255 255 / 0.3); display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-5); justify-content: space-between; }
+.pie__base p { font-size: var(--t-etiqueta); }
+@media (min-width: 60em) {
+  .pie__grilla { grid-template-columns: repeat(12, 1fr); gap: var(--canal); align-items: start; }
+  .pie__grilla > div:first-child { grid-column: 1 / span 5; }
+  .pie nav { grid-column: 9 / span 4; justify-self: end; }
+}
+
+/* ============ 15. Anexo del prototipo ============ */
+.anexo { background: var(--blanco); border-top: 6px solid var(--azul); padding-block: var(--e-8); }
+.anexo h2 { font-size: 1.75rem; }
+.anexo h3 { font-size: 1.125rem; margin: var(--e-7) 0 var(--e-4); padding-top: var(--e-4); border-top: var(--trazo) solid var(--linea); }
+.anexo > .contenedor > p { color: var(--tinta-suave); margin-top: var(--e-3); }
+.muestras { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: var(--e-3); }
+.muestra { border: var(--trazo) solid var(--linea-suave); border-radius: var(--radio-control); overflow: hidden; font-size: var(--t-etiqueta); line-height: 1.35; }
+.muestra i { display: block; height: 4rem; border-bottom: var(--trazo) solid var(--linea-suave); }
+.muestra div { padding: var(--e-3); }
+.muestra code { display: block; font: 500 0.8125rem/1.4 ui-monospace, Menlo, monospace; }
+.fila { display: flex; flex-wrap: wrap; gap: var(--e-3); align-items: center; }
+.fila--azul, .fila--tinta { padding: var(--e-4); border-radius: var(--radio-control); margin-top: var(--e-3); }
+.fila--azul { background: var(--azul); } .fila--tinta { background: var(--tinta); }
+.especimen > * + * { margin-top: var(--e-4); }
+.especimen small { display: block; font: 400 0.8125rem/1.4 ui-monospace, Menlo, monospace; color: var(--tinta-suave); letter-spacing: 0; margin-top: var(--e-1); }
+/* ============ 16. Ajustes al aplicar docs/03-copy.md ============ */
+.descriptor { font-size: var(--t-chico); font-weight: 500; line-height: 1.4; max-width: 34ch; }
+.apoyo { font-size: var(--t-chico); line-height: 1.5; color: var(--tinta-suave); max-width: 44ch; margin-top: var(--e-4) !important; }
+.prosa > * + * { margin-top: var(--e-4); }
+.bloque { justify-content: flex-end; }
+.bloque__gigante { font-size: min(23cqh, 30cqw); line-height: 0.86; letter-spacing: -0.035em; right: 0.12em; justify-content: flex-start; }
+/* El bloque nunca supera el alto visible y el texto gigante no toca los bordes */
+.bloque { max-height: calc(100svh - 9rem); }
+.bloque__gigante { top: var(--e-5); bottom: var(--e-5); font-size: min(20cqh, 30cqw); }
+@media (min-width: 60em) {
+  .principal__bloque { align-self: start; height: 100%; max-height: calc(100svh - 11rem); }
+  .bloque { min-height: min(33rem, 100svh - 11rem); max-height: calc(100svh - 11rem); }
+  .bloque__gigante { top: var(--e-6); bottom: var(--e-6); }
+}
+.bloque__etapas { width: min(44%, 15rem); }
+.bloque__etapas li { font-size: 0.9375rem; }
+@media (min-width: 40em) { .bloque__etapas li { font-size: 1.0625rem; } }
+@media (min-width: 60em) {
+  .seccion__cabecera .prosa { grid-column: 7 / span 6; margin-top: 0.4em; }
+  .bloque__etapas li { font-size: 1.125rem; }
+}
+.senales { margin-bottom: var(--e-7); counter-reset: none; }
+.senales h3, .rasgos h3 { font-size: 1.1875rem; }
+.senal__num { display: block; font: 600 2rem/1 var(--fuente-titulos); color: var(--azul); margin-bottom: var(--e-4); }
+@media (min-width: 60em) { .senales { margin-bottom: var(--e-8); } }
+.etapa__extra { font-size: var(--t-chico); line-height: 1.55; }
+.etapa__extra strong { color: var(--tinta); font-weight: 600; }
+.capas { margin-top: var(--e-7); }
+.capas__intro { color: var(--tinta-suave); margin-top: var(--e-2); margin-bottom: var(--e-4); }
+.capas__lista li { align-items: center; }
+.capas__lista strong { font-weight: 500; }
+@media (min-width: 60em) { .capas { margin-top: var(--e-8); } }
+.franja { margin-top: var(--e-7); }
+.franja__texto { font: 500 var(--t-destacado)/1.25 var(--fuente-titulos); letter-spacing: -0.01em; color: var(--papel) !important; max-width: 24ch; margin: 0 !important; text-wrap: balance; }
+.compromiso .tarjeta { display: block; }
+.compromiso .tarjeta > * + * { margin-top: var(--e-3); }
+.compromiso .tarjeta p { margin-top: var(--e-3); }
+.trabajo { margin-top: var(--e-7); }
+.trabajo h3 { font-size: 1.1875rem; padding-top: var(--e-4); border-top: var(--trazo) solid var(--linea); }
+.trabajo p { margin-top: var(--e-3); color: var(--tinta-suave); }
+.compromiso .tarjeta.aparte { margin-top: 0; }
+.compromiso .tarjeta.aparte > h3 { margin: 0; font-size: var(--t-h3); }
+.compromiso .tarjeta.aparte p { color: var(--tinta); margin: 0; }
+.compromiso .tarjeta.aparte .enlace { margin-top: var(--e-3); }
+@media (min-width: 60em) {
+  .compromiso .tarjeta.aparte > h3 { grid-column: 1 / span 5; }
+  .compromiso .tarjeta.aparte > div { grid-column: 7 / span 6; margin: 0; }
+}
+.futuro > div > .nota { margin-top: var(--e-4); }
+.futuro li:last-child { border-bottom: var(--trazo) solid var(--linea-suave); }
+@media (min-width: 60em) { .futuro > div:last-child { grid-column: 7 / span 6; } .futuro > ul { grid-column: auto; } }
+
+/* ============ 17. Textos finales del 11/12/2026 ============ */
+.h1__eco { display: block; margin-top: 0.5em; color: var(--azul); font-size: 0.58em; line-height: 1.15; letter-spacing: -0.01em; }
+.compromiso .tarjeta.aparte.aparte--solo { display: flex; justify-content: center; }
+.compromiso .tarjeta.aparte.aparte--solo .boton { margin: 0; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-flecha" viewBox="0 0 100 100"><path d="M12 12 L76 76 M87 19 V87 H19" fill="none" stroke="currentColor" stroke-width="20"/></symbol>
+  <symbol id="i-abajo" viewBox="0 0 16 16"><path d="M8 2 V13 M3 8.5 L8 13.5 L13 8.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-angulo" viewBox="0 0 16 16"><path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tilde" viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-aviso" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M10 5 V11" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="14.25" r="1.25" fill="#fff"/></symbol>
+  <symbol id="i-signo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#1A3BF0"/><path d="M20 20 L40 40 M45.5 23.5 V45.5 H23.5" fill="none" stroke="#fff" stroke-width="7"/></symbol>
+</svg>
+
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<!-- ENCABEZADO -->
+<header class="encabezado">
+  <div class="contenedor encabezado__fila">
+    <a class="marca" href="#inicio" aria-label="Aprendizaje Sistémico LAB, ir al inicio">
+      <svg class="marca__signo" aria-hidden="true"><use href="#i-signo"/></svg>
+      <span class="marca__nombre">Aprendizaje<br class="solo-movil"> Sistémico LAB</span>
+    </a>
+    <nav class="pestanas" aria-label="Secciones de la página">
+      <a href="#problema">Problema</a>
+      <a href="#proyecto">Proyecto</a>
+      <a href="#entregables">Entregables</a>
+      <a href="#quienes">Quiénes</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="boton boton--chico" href="#conversacion">
+      <span class="solo-escritorio">Pedir una conversación</span><span class="solo-movil">Conversar</span>
+    </a>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- SECCIÓN: Primer scroll -->
+<section class="principal" id="inicio">
+  <div class="contenedor principal__grilla">
+    <div class="principal__texto">
+      <p class="descriptor">El aprendizaje sistémico como ventaja competitiva para capturar valor de mercado.</p>
+      <h1>Capacitar a la gente no alcanza para que la empresa responda a los cambios del mercado. <span class="h1__eco">Aprender es descubrir que lo mismo ya no alcanza.</span></h1>
+      <p class="bajada">Aprendizaje Sistémico LAB: intervención directa en tu organización. Creamos el modelo a medida, empoderamos al líder ejecutivo que lo conduce y lo ponemos a prueba frente a un reto real del negocio para generar impacto inmediato.</p>
+      <div class="principal__acciones">
+        <a class="boton" href="#conversacion">Pedir una conversación</a>
+        <a class="enlace" href="#proyecto">Ver cómo es un proyecto</a>
+        <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
+      </div>
+      <p class="apoyo">Una primera conversación para entender el desafío y evaluar si un proyecto tiene sentido. Sin compromiso.</p>
+    </div>
+    <div class="principal__bloque">
+      <div class="bloque sobre-azul">
+        <span class="bloque__gigante" aria-hidden="true">Desafío<br>real</span>
+        <ul class="bloque__etapas" aria-label="Rasgos de la oferta">
+          <li>Dentro de su empresa</li>
+          <li>Con la alta dirección</li>
+          <li>Por etapas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN: El problema -->
+<section class="seccion" id="problema" aria-labelledby="t-problema">
+  <div class="contenedor">
+    <div class="seccion__barra"><span class="pildora pildora--azul">01</span> El problema <span class="circulo" aria-hidden="true"><svg><use href="#i-angulo"/></svg></span></div>
+    <div class="seccion__cabecera">
+      <h2 id="t-problema">Existen muchos programas de aprendizaje destinados al talento, pero ¿cuántos están destinados a ampliar las fronteras del negocio en forma directa?</h2>
+      <div class="prosa">
+        <p class="bajada">Las empresas invierten en capacitar a su gente. Esa inversión no siempre se convierte en capacidad de la organización para responder a los cambios del mercado.</p>
+        <p>Las estrategias de negocio son comunicadas, pero existe una curva de aprendizaje significativa hasta que la visión de los líderes es apropiada por la organización.</p>
+        <p>No existen posiciones expertas en aprendizaje y evaluación de aprendizaje sistémico en las organizaciones.</p>
+      </div>
+    </div>
+
+    <ol class="grilla-3 senales">
+      <li class="tarjeta"><span class="senal__num" aria-hidden="true">1</span><h3>Capacitaciones sin métricas</h3><p>Programas de capacitación desfasados de los objetivos actuales del negocio.</p></li>
+      <li class="tarjeta"><span class="senal__num" aria-hidden="true">2</span><h3>Talentos que se capacitan pero no permanecen</h3><p>Pasa sobre todo en industrias en expansión.</p></li>
+      <li class="tarjeta"><span class="senal__num" aria-hidden="true">3</span><h3>Una función estratégica sin responsable directo</h3><p>Nadie en la alta dirección tiene asignado el aprendizaje de la organización.</p></li>
+    </ol>
+
+    <div class="problema__cuerpo">
+      <p class="destacado">La organización se enfrenta al mercado y debe <em>descubrir lo que todavía no puede hacer sola.</em></p>
+      <figure class="figura figura--marco anima" role="img" aria-label="Diagrama: a la izquierda, personas que aprenden por separado; a la derecha, las mismas personas conectadas dentro de la organización.">
+        <div class="cambio" aria-hidden="true">
+          <div class="cambio__lado cambio__lado--antes">
+            <svg viewBox="0 0 220 220">
+              <g fill="#F4F3EF" stroke="#111114" stroke-width="1.5">
+                <circle cx="44" cy="54" r="12"/><circle cx="104" cy="30" r="12"/><circle cx="174" cy="56" r="12"/>
+                <circle cx="136" cy="106" r="12"/><circle cx="64" cy="124" r="12"/><circle cx="40" cy="188" r="12"/><circle cx="146" cy="184" r="12"/>
+              </g>
+            </svg>
+            <p class="cambio__rotulo">Intervenimos en el territorio donde el aprendizaje es una ventaja competitiva.</p>
+          </div>
+          <svg class="cambio__flecha"><use href="#i-flecha"/></svg>
+          <div class="cambio__lado">
+            <svg viewBox="0 0 220 220">
+              <circle cx="110" cy="110" r="104" fill="none" stroke="#111114" stroke-width="1"/>
+              <path class="red__lineas" pathLength="1" d="M110 34L169.4 62.6M110 34L184.1 126.9M110 34L143 178.5M110 34L77 178.5M110 34L35.9 126.9M110 34L50.6 62.6M169.4 62.6L184.1 126.9M169.4 62.6L143 178.5M169.4 62.6L77 178.5M169.4 62.6L35.9 126.9M169.4 62.6L50.6 62.6M184.1 126.9L143 178.5M184.1 126.9L77 178.5M184.1 126.9L35.9 126.9M184.1 126.9L50.6 62.6M143 178.5L77 178.5M143 178.5L35.9 126.9M143 178.5L50.6 62.6M77 178.5L35.9 126.9M77 178.5L50.6 62.6M35.9 126.9L50.6 62.6" fill="none" stroke="#1A3BF0" stroke-width="1.5"/>
+              <g fill="#1A3BF0"><circle cx="110" cy="34" r="12"/><circle cx="169.4" cy="62.6" r="12"/><circle cx="184.1" cy="126.9" r="12"/><circle cx="143" cy="178.5" r="12"/><circle cx="77" cy="178.5" r="12"/><circle cx="35.9" cy="126.9" r="12"/><circle cx="50.6" cy="62.6" r="12"/></g>
+            </svg>
+            <p class="cambio__rotulo">Aprender a entregar y capturar valor.</p>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN: Qué es -->
+<section class="seccion" id="que-es" aria-labelledby="t-que-es">
+  <div class="contenedor">
+    <div class="seccion__barra"><span class="pildora pildora--azul">02</span> Qué es <span class="circulo" aria-hidden="true"><svg><use href="#i-angulo"/></svg></span></div>
+    <div class="seccion__cabecera">
+      <h2 id="t-que-es">Convertimos el aprendizaje de negocio en el motor de la transformación organizacional.</h2>
+      <div class="prosa">
+        <p class="bajada">Proceso de diseño centrado en cada organización para que la intervención sea sistémica.</p>
+        <p>Trabajamos desde los desafíos reales de la empresa con los talentos internos de la organización.</p>
+        <p>Por eso se llama laboratorio.</p>
+      </div>
+    </div>
+
+    <ul class="grilla-3 rasgos">
+      <li class="tarjeta"><h3>Dentro de la empresa.</h3><p>Sobre sus procesos, sus equipos y sus decisiones.</p></li>
+      <li class="tarjeta"><h3>Sobre un desafío real.</h3><p>Intervenimos sobre desafíos previamente identificados.</p></li>
+      <li class="tarjeta"><h3>Reporte directo y documentado con la alta dirección.</h3><p>Un sponsor acompaña y evalúa.</p></li>
+    </ul>
+    <p class="nota">No reemplaza la capacitación que la empresa ya hace: intervenimos sobre las fronteras de lo que la organización no sabe y debe aprender.</p>
+  </div>
+</section>
+
+<!-- SECCIÓN: Cómo es un proyecto -->
+<section class="seccion" id="proyecto" aria-labelledby="t-proyecto">
+  <div class="contenedor">
+    <div class="seccion__barra"><span class="pildora pildora--azul">03</span> Cómo es un proyecto <span class="circulo" aria-hidden="true"><svg><use href="#i-angulo"/></svg></span></div>
+    <div class="seccion__cabecera">
+      <h2 id="t-proyecto">Trabajamos por etapas. En forma documentada. Diagnóstico, estrategia de aprendizajes, diseño de infraestructura y gestión operativa.</h2>
+      <p class="bajada">La empresa puede contratar el proyecto completo o empezar por el diagnóstico y decidir al cierre de cada etapa si continúa. Las etapas son secuenciales.</p>
+    </div>
+
+    <ol class="recorrido">
+      <li class="tarjeta etapa">
+        <div class="etapa__cabeza"><span class="pildora">Etapa 1</span></div>
+        <h3>Diagnóstico</h3>
+        <p>Se investiga dónde y cómo aprende hoy la organización y qué lo frena: cómo procesa la información, cómo la convierte en conocimiento y cómo la lleva a decisiones y acciones.</p>
+        <dl class="etapa__entrega"><dt>Qué queda</dt><dd>Respondemos cómo aprende la organización y qué necesita aprender y no está haciéndolo. Definimos la posición actual para diseñar el posicionamiento deseado.</dd></dl>
+      </li>
+      <li class="tarjeta etapa">
+        <div class="etapa__cabeza"><span class="pildora">Etapa 2</span></div>
+        <h3>Estrategia</h3>
+        <p>Definición de los ejes temáticos y conocimientos críticos para el negocio.</p>
+        <p>Modelo de aprendizaje sistémico. Recursos clave. Diseño de la arquitectura tecnológica, física y operativa que sostiene el aprendizaje. Alineación estratégica y narrativa del rol ejecutivo frente a la organización.</p>
+      </li>
+      <li class="tarjeta etapa">
+        <div class="etapa__cabeza"><span class="pildora">Etapa 3</span></div>
+        <h3>Diseño</h3>
+        <p>Se diseña el modelo y el rol de Chief Learning Officer, junto con el modelo de intervención.</p>
+        <p class="etapa__extra"><strong>Qué se evalúa.</strong> Cambios en la forma en que aprende la organización, calidad de las decisiones, coordinación entre quienes intervienen y capacidad de respuesta.</p>
+        <dl class="etapa__entrega"><dt>Qué queda</dt><dd>Una experiencia de aprendizaje documentada para escalar.</dd></dl>
+      </li>
+    </ol>
+
+    <figure class="figura capas">
+      <svg viewBox="0 0 360 360" role="img" aria-label="Cuatro círculos concéntricos. De afuera hacia adentro: la brecha entre el conocimiento asumido y el aprendizaje crítico que exige el negocio; la relación con clientes, socios y proveedores; cómo aprenden los talentos internos y externos de la empresa; y en el centro, resaltado, quién conduce ese aprendizaje.">
+        <g fill="none" stroke="#111114" stroke-width="1">
+          <circle cx="180" cy="180" r="172"/><circle cx="180" cy="180" r="130"/><circle cx="180" cy="180" r="88"/>
+        </g>
+        <circle cx="180" cy="180" r="46" fill="#1A3BF0"/>
+        <g font-family="Outfit, 'Avenir Next', 'Segoe UI', sans-serif" font-size="15" font-weight="600" text-anchor="middle">
+          <g fill="#F4F3EF" stroke="#111114" stroke-width="1"><circle cx="180" cy="8" r="14" stroke="none"/><circle cx="180" cy="29" r="13"/><circle cx="180" cy="71" r="13"/><circle cx="180" cy="113" r="13"/></g>
+          <g fill="#111114"><text x="180" y="34">1</text><text x="180" y="76">2</text><text x="180" y="118">3</text></g>
+          <text x="180" y="186" fill="#FFFFFF" font-size="18">4</text>
+        </g>
+      </svg>
+      <figcaption>
+        <ol class="capas__lista">
+          <li><p class="capas__num" aria-hidden="true">1</p><div><strong>Reducir la brecha entre el conocimiento asumido y el aprendizaje crítico que exige el negocio.</strong></div></li>
+          <li><p class="capas__num" aria-hidden="true">2</p><div><strong>La relación con clientes, socios y proveedores</strong></div></li>
+          <li><p class="capas__num" aria-hidden="true">3</p><div><strong>Cómo aprenden los talentos internos y talentos externos de la empresa</strong></div></li>
+          <li><p class="capas__num" aria-hidden="true">4</p><div><strong>Quién conduce ese aprendizaje</strong></div></li>
+        </ol>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- SECCIÓN: Qué se lleva la empresa -->
+<section class="seccion" id="entregables" aria-labelledby="t-entregables">
+  <div class="contenedor">
+    <div class="seccion__barra"><span class="pildora pildora--azul">04</span> Qué queda <span class="circulo" aria-hidden="true"><svg><use href="#i-angulo"/></svg></span></div>
+    <div class="seccion__cabecera">
+      <h2 id="t-entregables">Cinco entregables que quedan en la empresa.</h2>
+      <p class="bajada">Cada uno se construye sobre la organización y su desafío. Ninguno es una plantilla.</p>
+    </div>
+
+    <ol class="entregables">
+      <li class="entregable"><span class="entregable__num" aria-hidden="true">01</span><h3>Diagnóstico del aprendizaje organizacional</h3><p>Mapa de dinámicas, zonas donde se aprende, oportunidades y barreras.</p><span class="pildora">Etapa 1</span></li>
+      <li class="entregable"><span class="entregable__num" aria-hidden="true">02</span><h3>Modelo de aprendizaje propio</h3><p>Cómo se conectan entorno, estrategia, procesos de trabajo, conocimiento y decisiones en esa empresa.</p><span class="pildora">Etapa 2</span></li>
+      <li class="entregable"><span class="entregable__num" aria-hidden="true">03</span><h3>Diseño del rol ejecutivo</h3><p>Propósito, mandato, funciones, atribuciones, competencias y relación con el resto de la organización.</p><span class="pildora">Etapa 3</span></li>
+      <li class="entregable"><span class="entregable__num" aria-hidden="true">04</span><h3>Piloto documentado</h3><p>Diseño y registro de la prueba sobre un desafío real del negocio.</p><span class="pildora">Etapa 3</span></li>
+      <li class="entregable"><span class="entregable__num" aria-hidden="true">05</span><h3>Evaluación y recomendaciones</h3><p>Análisis de los resultados del piloto y condiciones para implementar, continuar o extender.</p><span class="pildora">Etapa 3</span></li>
+    </ol>
+
+    <div class="franja sobre-tinta">
+      <p class="franja__texto">El alcance de cada proyecto se define con la empresa en esa primera conversación.</p>
+      <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
+      <a class="boton boton--claro" href="#conversacion">Pedir una conversación</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN: Para quién es -->
+<section class="seccion compromiso" id="para-quien" aria-labelledby="t-para-quien">
+  <div class="contenedor">
+    <div class="seccion__barra"><span class="pildora pildora--azul">05</span> Para quién <span class="circulo" aria-hidden="true"><svg><use href="#i-angulo"/></svg></span></div>
+    <div class="seccion__cabecera">
+      <h2 id="t-para-quien">Para empresas que atraviesan procesos de transformación y adaptación a los nuevos modelos que exige el mercado.</h2>
+      <p class="bajada">Lo contratan la alta gerencia y los tomadores de decisiones que entienden que adaptarse ya no alcanza.</p>
+    </div>
+    <div class="tarjeta aparte aparte--solo">
+      <a class="boton" href="#conversacion">Pedir una conversación</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN: Quiénes lo conducen -->
+<section class="seccion" id="quienes" aria-labelledby="t-quienes">
+  <div class="contenedor">
+    <div class="seccion__barra"><span class="pildora pildora--azul">06</span> Quiénes <span class="circulo" aria-hidden="true"><svg><use href="#i-angulo"/></svg></span></div>
+    <div class="seccion__cabecera">
+      <h2 id="t-quienes">Lo conducen dos consultoras que ven este problema dentro de las empresas.</h2>
+      <div class="prosa">
+        <p class="bajada">Luciana Perrone y Mariana Fiorillo son consultoras de negocios y procesos de aprendizaje sistémico.</p>
+        <p>Aprendizaje Sistémico LAB nace de su trabajo en empresas. Allí ven compañías que piden capacitación sin una estrategia de aprendizaje detrás, e industrias en expansión que no logran formar ni retener los perfiles que necesitan.</p>
+        <p>El laboratorio le da método a lo que ya hacen en las empresas.</p>
+      </div>
+    </div>
+    <div class="grilla-2">
+      <article class="tarjeta autora">
+        <span class="autora__retrato" aria-hidden="true">LP</span>
+        <div><h3>Luciana Perrone</h3><p class="autora__rol">Consultora de negocios y Change Manager</p></div>
+      </article>
+      <article class="tarjeta autora">
+        <span class="autora__retrato" aria-hidden="true">MF</span>
+        <div><h3>Mariana Fiorillo</h3><p class="autora__rol">Consultora en administración y desarrollo organizacional</p></div>
+      </article>
+    </div>
+    <p class="nota">Cada proyecto está a cargo de las dos.</p>
+
+    <!-- BLOQUE: A futuro (prescindible) -->
+    <div class="futuro" id="a-futuro">
+      <div>
+        <span class="pildora">A futuro</span>
+        <h3>Lo que los proyectos permitirán construir más adelante.</h3>
+      </div>
+      <div>
+        <ul>
+          <li>Una comunidad de ejecutivos y organizaciones de América Latina que compartan experiencias y comparen modelos.</li>
+          <li>Una propuesta de formación ejecutiva para el rol de Chief Learning Officer.</li>
+          <li>Publicaciones y herramientas, según lo que se acuerde con cada empresa.</li>
+        </ul>
+        <p class="nota">Nada de esto existe todavía ni forma parte de un proyecto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN: Preguntas frecuentes -->
+<section class="seccion" id="preguntas" aria-labelledby="t-preguntas">
+  <div class="contenedor">
+    <div class="seccion__barra"><span class="pildora pildora--azul">07</span> Preguntas <span class="circulo" aria-hidden="true"><svg><use href="#i-angulo"/></svg></span></div>
+    <div class="seccion__cabecera seccion__cabecera--sola">
+      <h2 id="t-preguntas">Preguntas antes de pedir una conversación.</h2>
+    </div>
+    <div class="preguntas-grilla">
+      <div class="preguntas">
+        <details class="pregunta">
+          <summary>¿Es un programa de capacitación? <span class="circulo" aria-hidden="true"><svg><use href="#i-angulo"/></svg></span></summary>
+          <div class="pregunta__respuesta"><p>No. Es una intervención de expertos en instancias clave de transformación organizacional, que convive con los procesos de capacitación vigentes.</p></div>
+        </details>
+        <details class="pregunta">
+          <summary>¿Se puede contratar solo el diagnóstico? <span class="circulo" aria-hidden="true"><svg><use href="#i-angulo"/></svg></span></summary>
+          <div class="pregunta__respuesta"><p>Sí. La contratación es por etapas, lo que asegura la escalabilidad del proyecto bajo la decisión del cliente.</p></div>
+        </details>
+        <details class="pregunta">
+          <summary>¿Cómo se sabe si funcionó? <span class="circulo" aria-hidden="true"><svg><use href="#i-angulo"/></svg></span></summary>
+          <div class="pregunta__respuesta"><p>Todo el proceso se documenta. Los procesos de aprendizaje se dan en forma continua y se evalúan en forma iterativa. Los objetivos del proyecto y las métricas se definen y se corrigen en cada etapa de trabajo.</p></div>
+        </details>
+        <details class="pregunta">
+          <summary>¿Cuánto dura y cuánto cuesta? <span class="circulo" aria-hidden="true"><svg><use href="#i-angulo"/></svg></span></summary>
+          <div class="pregunta__respuesta"><p>Depende del alcance. Se define con cada empresa a partir de la primera conversación, según el desafío y las etapas que se contraten.</p></div>
+        </details>
+        <details class="pregunta">
+          <summary>¿Qué dedicación le pide a la empresa? <span class="circulo" aria-hidden="true"><svg><use href="#i-angulo"/></svg></span></summary>
+          <div class="pregunta__respuesta"><p>Un sponsor de la alta dirección, un equipo interno que trabaja con las consultoras y acceso acordado a información, procesos y personas. La carga de cada uno se dimensiona con la empresa antes de empezar.</p></div>
+        </details>
+        <details class="pregunta">
+          <summary>¿Hay que crear un cargo nuevo? <span class="circulo" aria-hidden="true"><svg><use href="#i-angulo"/></svg></span></summary>
+          <div class="pregunta__respuesta"><p>El proyecto identifica las responsabilidades sobre el aprendizaje que hoy no están asignadas y recomienda cómo integrarlas a la estructura. La forma que tome el rol es un resultado del diseño y del piloto.</p></div>
+        </details>
+        <details class="pregunta">
+          <summary>¿Qué pasa con la información de la empresa? <span class="circulo" aria-hidden="true"><svg><use href="#i-angulo"/></svg></span></summary>
+          <div class="pregunta__respuesta"><p>El acceso a información, procesos y personas se acuerda antes de empezar. El trabajo se rige por los acuerdos de confidencialidad y de propiedad intelectual que se firmen con la empresa.</p></div>
+        </details>
+        <details class="pregunta">
+          <summary>¿Qué es el rol CLO? <span class="circulo" aria-hidden="true"><svg><use href="#i-angulo"/></svg></span></summary>
+          <div class="pregunta__respuesta"><p>Chief Learning Officer: la persona de la alta dirección responsable de que la organización aprenda lo que su negocio necesita. El proyecto no parte de una definición general del rol. Lo diseña para cada empresa y lo prueba en el piloto.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN: Cierre con bloque de contacto -->
+<section class="seccion" id="conversacion" aria-labelledby="t-conversacion">
+  <div class="contenedor">
+    <div class="seccion__barra"><span class="pildora pildora--azul">08</span> Conversemos <span class="circulo" aria-hidden="true"><svg><use href="#i-angulo"/></svg></span></div>
+    <div class="cierre sobre-azul">
+      <div class="cierre__texto">
+        <h2 id="t-conversacion">El primer paso es una conversación sobre el desafío de su empresa.</h2>
+        <p class="bajada">Sirve para entender qué está cambiando en el negocio y evaluar si un proyecto tiene sentido. No compromete a nada.</p>
+      </div>
+      <div class="cierre__accion">
+        <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
+        <!-- PENDIENTE: destino del enlace de contacto (único valor configurable) -->
+        <a class="boton boton--claro boton--grande" href="#contacto-pendiente">Pedir una conversación</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- PIE -->
+<footer class="pie sobre-tinta">
+  <div class="contenedor">
+    <div class="pie__grilla">
+      <div>
+        <a class="marca" href="#inicio"><svg class="marca__signo" aria-hidden="true"><use href="#i-signo"/></svg><span class="marca__nombre">Aprendizaje Sistémico LAB</span></a>
+        <p class="pie__descriptor">Proyectos de aprendizaje organizacional en su empresa</p>
+      </div>
+      <nav aria-label="Pie de página">
+        <ul>
+          <li><a href="#conversacion">Pedir una conversación</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="pie__base">
+      <p>Un proyecto de Luciana Perrone y Mariana Fiorillo.</p>
+      <p>© 2026 Aprendizaje Sistémico LAB</p>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  // Pestaña activa según la sección visible
+  var enlaces = document.querySelectorAll('.pestanas a');
+  var mapa = {};
+  enlaces.forEach(function (a) { mapa[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var espia = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        enlaces.forEach(function (a) { a.removeAttribute('aria-current'); });
+        var id = { 'que-es': 'problema', 'para-quien': 'entregables' }[e.target.id] || e.target.id;
+        if (mapa[id]) mapa[id].setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function (s) { espia.observe(s); });
+
+    // El diagrama de red se dibuja una sola vez al entrar en pantalla
+    var vista = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); vista.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('.anima').forEach(function (el) { vista.observe(el); });
+  } else {
+    document.querySelectorAll('.anima').forEach(function (el) { el.classList.add('visible'); });
+  }
+
+})();
+</script>
+</body>
+</html>
