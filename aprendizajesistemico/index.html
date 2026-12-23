@@ -279,6 +279,7 @@ svg { display: block; }
   .cambio__flecha { transform: rotate(-45deg); width: 3.5rem; height: 3.5rem; }
   .figura--marco { padding: var(--e-7) var(--e-6); }
 }
+.cambio__lado svg.red { overflow: visible; } /* las flechas salen del cuadro sin achicar los nodos */
 .red__lineas { stroke-dasharray: 1; stroke-dashoffset: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .js .anima .red__lineas { stroke-dashoffset: 1; transition: stroke-dashoffset 1200ms var(--curva); }
@@ -617,7 +618,7 @@ svg { display: block; }
 
     <div class="problema__cuerpo">
       <p class="destacado">La organización se enfrenta al mercado y debe <em>descubrir lo que todavía no puede hacer sola.</em></p>
-      <figure class="figura figura--marco anima" role="img" aria-label="Diagrama: a la izquierda, personas que aprenden por separado; a la derecha, las mismas personas conectadas dentro de la organización.">
+      <figure class="figura figura--marco anima" role="img" aria-label="Diagrama: a la izquierda, personas que aprenden por separado; a la derecha, las mismas personas conectadas en red, con flechas que salen de cada una hacia afuera; dos de esas flechas van en ambos sentidos.">
         <div class="cambio" aria-hidden="true">
           <div class="cambio__lado cambio__lado--antes">
             <svg viewBox="0 0 220 220">
@@ -630,9 +631,9 @@ svg { display: block; }
           </div>
           <svg class="cambio__flecha"><use href="#i-flecha"/></svg>
           <div class="cambio__lado">
-            <svg viewBox="0 0 220 220">
-              <circle cx="110" cy="110" r="104" fill="none" stroke="#111114" stroke-width="1"/>
+            <svg class="red" viewBox="0 0 220 220">
               <path class="red__lineas" pathLength="1" d="M110 34L169.4 62.6M110 34L184.1 126.9M110 34L143 178.5M110 34L77 178.5M110 34L35.9 126.9M110 34L50.6 62.6M169.4 62.6L184.1 126.9M169.4 62.6L143 178.5M169.4 62.6L77 178.5M169.4 62.6L35.9 126.9M169.4 62.6L50.6 62.6M184.1 126.9L143 178.5M184.1 126.9L77 178.5M184.1 126.9L35.9 126.9M184.1 126.9L50.6 62.6M143 178.5L77 178.5M143 178.5L35.9 126.9M143 178.5L50.6 62.6M77 178.5L35.9 126.9M77 178.5L50.6 62.6M35.9 126.9L50.6 62.6" fill="none" stroke="#1A3BF0" stroke-width="1.5"/>
+              <path class="red__flechas" d="M110 16L110 -3M106.8 2.1L110 -3L113.2 2.1M183.5 51.4L198.3 39.5M192.4 40.2L198.3 39.5L196.3 45.2M201.6 130.9L220.2 135.1M215.9 130.9L220.2 135.1L214.5 137.1M205.9 135.1L201.6 130.9L207.3 128.9M150.8 194.7L159 211.8M159.7 205.8L159 211.8L154 208.6M69.2 194.7L61 211.8M66 208.6L61 211.8L60.3 205.8M18.4 130.9L-0.2 135.1M5.5 137.1L-0.2 135.1L4.1 130.9M12.7 128.9L18.4 130.9L14.1 135.1M36.5 51.4L21.7 39.5M23.7 45.2L21.7 39.5L27.6 40.2" fill="none" stroke="#1A3BF0" stroke-width="1.5"/>
               <g fill="#1A3BF0"><circle cx="110" cy="34" r="12"/><circle cx="169.4" cy="62.6" r="12"/><circle cx="184.1" cy="126.9" r="12"/><circle cx="143" cy="178.5" r="12"/><circle cx="77" cy="178.5" r="12"/><circle cx="35.9" cy="126.9" r="12"/><circle cx="50.6" cy="62.6" r="12"/></g>
             </svg>
             <p class="cambio__rotulo">Aprender a entregar y capturar valor.</p>
