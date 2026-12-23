@@ -398,6 +398,7 @@ svg { display: block; }
   background: var(--azul-tenue); color: var(--azul-oscuro); font: 600 1.5rem/1 var(--fuente-titulos);
 }
 .autora__rol { font-size: var(--t-chico); font-weight: 500; color: var(--tinta) !important; margin-top: var(--e-1) !important; }
+.autora__web { margin-top: var(--e-3); }
 .pendiente { border: 1px dashed var(--inactivo); border-radius: var(--radio-control); padding: var(--e-3) var(--e-4); font-size: var(--t-chico); color: var(--tinta-suave); }
 .futuro { margin-top: var(--e-7); display: grid; gap: var(--e-4); }
 .futuro li { padding-block: var(--e-3); border-top: var(--trazo) solid var(--linea-suave); color: var(--tinta-suave); font-size: var(--t-chico); }
@@ -775,11 +776,11 @@ svg { display: block; }
     <div class="grilla-2">
       <article class="tarjeta autora">
         <span class="autora__retrato" aria-hidden="true">LP</span>
-        <div><h3>Luciana Perrone</h3><p class="autora__rol">Consultora de negocios y Change Manager</p></div>
+        <div><h3>Luciana Perrone</h3><p class="autora__rol">Consultora de negocios y Change Manager</p><a class="enlace autora__web" href="https://lupeconsultora.ar/" target="_blank" rel="noopener">lupeconsultora.ar</a></div>
       </article>
       <article class="tarjeta autora">
         <span class="autora__retrato" aria-hidden="true">MF</span>
-        <div><h3>Mariana Fiorillo</h3><p class="autora__rol">Consultora en administración y desarrollo organizacional</p></div>
+        <div><h3>Mariana Fiorillo</h3><p class="autora__rol">Consultora en administración y desarrollo organizacional</p><a class="enlace autora__web" href="https://marufiorillo.com" target="_blank" rel="noopener">marufiorillo.com</a></div>
       </article>
     </div>
     <p class="nota">Cada proyecto está a cargo de las dos.</p>
@@ -859,8 +860,8 @@ svg { display: block; }
       </div>
       <div class="cierre__accion">
         <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
-        <!-- PENDIENTE: destino del enlace de contacto (único valor configurable) -->
-        <a class="boton boton--claro boton--grande" href="#contacto-pendiente">Pedir una conversación</a>
+        <!-- Destino del enlace de contacto: agenda de Google Calendar -->
+        <a class="boton boton--claro boton--grande" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1kvsyNbUI0L2pjTZH8kZbaT94TcegWkRP2uYruI2QJPiWLwVZVlGO_igJi4YxqlQUeseoOi-84" target="_blank" rel="noopener">Pedir una conversación</a>
       </div>
     </div>
   </div>
